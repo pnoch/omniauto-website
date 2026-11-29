@@ -77,10 +77,13 @@
         </p>
         <div class="grid">
           <article class="card">
-            <h3>Cluster navigation cues</h3>
+            <h3>Cluster navigation from any app</h3>
             <p>
-              Distance, action, road, lane, exit and ETA from Google Maps
-              notifications, rendered on the cluster without a vehicle API, and a "Rerouting…" state keeps the last cue.
+              Distance, action, road, lane, exit and ETA read from the
+              navigation notification and rendered on the cluster without a
+              vehicle API. Google Maps, Waze and other navigation apps all work,
+              the cluster names the app that is guiding, and a
+              "Rerouting…" state keeps the last cue instead of clearing it.
             </p>
           </article>
           <article class="card">
@@ -139,7 +142,9 @@
               A guided vehicle test walks through the cluster's title, artist,
               artwork and field limits, with a Vehicle test N/8 notification
               offering Next photo / Repeat / Stop and Seen / Not seen results
-              for each step. Recent logs stays on, opens on cue decisions,
+              for each step, and the finished summary is kept so the last test
+              is still there after the app is killed. Recent logs stays on,
+              opens on cue decisions,
               refreshes live, records a crash, abnormal exit or native/ANR trace (with a debug crash test), and exports a
               shareable report without a laptop.
             </p>
