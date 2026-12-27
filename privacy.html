@@ -23,12 +23,12 @@
 
     <main class="legal wrap">
       <h1>Privacy</h1>
-      <p class="updated">Last updated 16 December 2026.</p>
+      <p class="updated">Last updated 27 December 2026.</p>
       <p>
-        OmniAuto runs on your phone and talks to the car through Android media
+        OmniAuto runs on the phone and talks to the car through Android media
         and notification surfaces. There is no OmniAuto account and no
-        first-party analytics server. Telemetry and crash reporting are off by
-        default.
+        first-party analytics server; the app ships with telemetry and crash
+        reporting <strong>off by default</strong>.
       </p>
 
       <h2>Data the app handles</h2>
@@ -41,67 +41,70 @@
         <li>
           <strong>Map tiles and style</strong> — the map loads its style and
           vector tiles over HTTPS from OpenFreeMap (tiles.openfreemap.org),
-          which receives the viewport's tile coordinates. An imported offline
-          map archive stays on the device.
+          which necessarily includes the viewport's tile coordinates (derived
+          from your map view or location). An imported offline map archive is
+          read locally; OmniAuto stores no map-provider account.
         </li>
         <li>
           <strong>Lyrics lookup</strong> — when you open Lyrics, the track title,
-          artist and duration are sent over HTTPS to LRCLIB (with SimpMusic and
-          KuGou as fallbacks) to find synced or plain lyrics; OmniAuto does not
-          store them server-side.
+          artist and duration are sent over HTTPS to LRCLIB; if LRCLIB has no
+          synced lyrics, the app falls back to SimpMusic and then KuGou.
+          Nothing is stored server-side by OmniAuto.
         </li>
         <li>
           <strong>YouTube data</strong> — search queries, results and playback
           requests go through the bundled engine to YouTube. Sign-in cookies
           are stored in the app's WebView storage and can be cleared by signing
-          out.
+          out. Signing out also removes the active saved YouTube session; other
+          saved accounts stay listed in Settings until you remove them
+          individually.
         </li>
         <li>
-          <strong>Navigation cues</strong> — Google Maps notification text is
-          parsed on-device for the cluster. The last cue and the playback queue
-          are stored locally so they can be restored.
+          <strong>Navigation cues</strong> — navigation notification text
+          (Google Maps, Waze or another navigation app) is parsed on-device for
+          the cluster. The last cue and the playback queue are stored locally so
+          they can be restored.
         </li>
         <li>
           <strong>Map search</strong> — the text you search and your position
-          (GPS fix or map centre) are sent over HTTPS to find places. When a
-          TomTom key is saved in Settings → Navigation, they go to TomTom (and
-          choosing <strong>Along route</strong> also sends the active route's
-          shape); without a key, they go to Photon (photon.komoot.io), which
-          uses OpenStreetMap data. Search recents stay on the device.
+          (fix, map centre or destination) are sent over HTTPS to find places.
+          When a TomTom key is saved in Settings → Navigation, they go to TomTom
+          (and choosing <strong>Along route</strong> also sends the active
+          route's shape); without a key, they go to Photon (photon.komoot.io),
+          which uses OpenStreetMap data. Search recents are stored locally.
         </li>
         <li>
           <strong>Review links</strong> — tapping a review source opens Wongnai,
-          OpenRice, TripAdvisor or Google Maps and passes the place name or
-          coordinates to that site; its terms and privacy policy apply. No
-          review content is copied into OmniAuto.
+          OpenRice, TripAdvisor or Google Maps in the browser or app; the place
+          name or coordinates are passed to that site and its terms and privacy
+          policy apply. No review content is copied into OmniAuto. Catalog
+          review links are restricted to https on the provider's own domains.
         </li>
         <li>
-          <strong>Catalog download</strong> — when a catalog feed URL is
-          configured in Settings → App &amp; Advanced, OmniAuto downloads a
-          place list over HTTPS. The request carries no personal data; the
-          file is cached on the device and the bundled catalog is used if the
-          download is missing or invalid.
+          <strong>Worth a stop</strong> — the driver's own ratings are stored in
+          app-private prefs on the device and are never uploaded.
         </li>
         <li>
-          <strong>Worth a stop</strong> — your own ratings are stored in
-          app-private storage on this device and are never uploaded.
+          <strong>Catalog download</strong> — when a catalog URL is configured in
+          Settings → App &amp; Advanced, OmniAuto downloads a place list over
+          HTTPS (up to 12 MB, optionally pinned with <code>#sha256=</code>). The
+          request carries no personal data; the file is cached in app-private
+          storage and the bundled catalog is used if the download is missing or
+          invalid. Unsafe links in a feed (non-https or unexpected hosts) are
+          dropped; photos are fetched over HTTPS only and capped.
         </li>
         <li>
-          <strong>Diagnostics log</strong> — a local rotating log of recent
-          playback metadata, navigation-cue state and experiment notes stays in
-          app-private storage on this device. It is shared only when you
-          explicitly choose Share diagnostics and is removed by Clear log or
-          uninstalling.
-        </li>
-        <li>
-          <strong>Sponsored places</strong> — when a sponsor feed is enabled,
-          a single result can be marked as sponsored and is labelled. The slot
-          ships disabled and is never targeted using personal data.
+          <strong>Diagnostics log</strong> — a local, rotating log of recent
+          playback metadata, navigation-cue state and experiment notes
+          (including track titles/artists and descriptions) stays in
+          app-private storage on the device. It is only shared when you
+          explicitly choose Share diagnostics, and is removed by Clear log or
+          uninstalling. Crash traces are kept locally the same way.
         </li>
         <li>
           <strong>Local history</strong> — search history, playback history and
-          the current queue are stored on the device and can be cleared from the
-          UI.
+          the current queue are stored on the device and can be cleared from
+          the UI.
         </li>
       </ul>
 
@@ -124,7 +127,10 @@
 
       <h2>Permissions and why</h2>
       <ul>
-        <li><code>READ_MEDIA_AUDIO</code> — read local music.</li>
+        <li>
+          <code>READ_MEDIA_AUDIO</code> / <code>READ_EXTERNAL_STORAGE</code> —
+          read local music.
+        </li>
         <li>
           Notification listener access — read Google Maps, Waze and other
           navigation notifications.
@@ -134,8 +140,8 @@
           driving.
         </li>
         <li>
-          Internet — YouTube search and playback and optional updates or
-          telemetry.
+          Internet — YouTube search and playback, map tiles, search and routing,
+          lyrics, and optional updates or telemetry.
         </li>
       </ul>
 
@@ -143,24 +149,28 @@
       <ul>
         <li>Clear search and playback history in the app.</li>
         <li>
-          Sign out of YouTube to clear its WebView cookies and remove the
-          active saved session; other saved accounts can be removed individually
-          in Settings.
+          Sign out of YouTube to clear its WebView cookies and remove the active
+          saved session; other saved accounts can be removed individually in
+          Settings.
         </li>
         <li>
           Disable anonymous stats and crash reports in Settings → App &amp;
           Advanced.
         </li>
         <li>
-          Uninstalling removes app-private data (history, queue, cookies and
-          tokens).
+          Open <strong>Settings → App &amp; Advanced → Data &amp; privacy</strong>
+          to re-read the disclosure.
+        </li>
+        <li>
+          Uninstalling removes app-private data (history, queue, cookies,
+          tokens and diagnostics).
         </li>
       </ul>
 
       <p>
-        No third-party ad networks, no selling of data, and no third-party
-        analytics beyond the opt-in endpoints above. Sponsored places, when a
-        feed is enabled, are labelled; the slot ships disabled. Questions:
+        Sponsored places, when a feed is enabled, are labelled in the search
+        list and are not targeted using personal data; the sponsor slot ships
+        disabled. No data is sold. Questions:
         <a href="mailto:support@siamcreations.app">support@siamcreations.app</a>.
       </p>
 
